@@ -1,0 +1,29 @@
+{
+  "name": "vtex-legacy-toolkit",
+  "version": "1.0.0",
+  "description": "Ferramentas antifraude (card testing) e recuperação de carrinho para lojas VTEX legacy (CMS / Checkout 6).",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "keywords": ["vtex", "vtex-legacy", "checkout6", "card-testing", "antifraude", "cloudflare-workers", "ecommerce"],
+  "scripts": {
+    "start": "node src/menu.mjs",
+    "recuperar": "node src/recuperacao/clientes-travados.mjs",
+    "investigar": "node src/recuperacao/investiga-cliente.mjs",
+    "vigia": "node src/recuperacao/clientes-travados.mjs 1 --bloquear --so-bloqueio",
+    "painel": "node src/antifraude/painel.mjs",
+    "teto-ip": "node src/antifraude/modo-teto-ip.mjs",
+    "datacenter": "node src/antifraude/modo-datacenter.mjs",
+    "bloquear": "node workers/validador/bloquear.mjs",
+    "card-testing": "node src/relatorios/export-card-testing.mjs",
+    "card-testing:planilha": "node src/relatorios/planilha-card-testing.mjs",
+    "checkout:build": "node checkout/gerar-producao.mjs",
+    "higienizar": "node workers/validador/higieniza.mjs",
+    "rotina:semanal": "node src/rotinas/resumo-semanal.mjs",
+    "rotina:mensal": "node src/rotinas/resumo-mensal.mjs",
+    "agendado": "node src/rotinas/agendado.mjs"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

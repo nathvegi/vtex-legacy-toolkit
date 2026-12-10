@@ -1,0 +1,32 @@
+{
+  // Nome do Worker. Vira parte da URL: https://<name>.<seu-subdominio>.workers.dev
+  "name": "vtex-avisos",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+
+  "vars": {
+    // Para onde vão os avisos.
+    // Em modo de teste do Resend este endereço TEM de ser o mesmo com que você
+    // criou a conta no Resend. Se não bater, o envio falha com uma mensagem
+    // clara vinda do próprio Resend.
+    "DESTINO": "voce@sualoja.com.br"
+
+    // Opcional: só se você verificou um domínio próprio no Resend.
+    // ,"REMETENTE": "Alertas da Loja <alertas@sualoja.com.br>"
+  },
+
+  // RESEND_API_KEY e AVISO_TOKEN são SECRETS e não ficam neste arquivo.
+  // Configure uma vez, dentro desta pasta:
+  //
+  //   npx wrangler secret put RESEND_API_KEY
+  //   npx wrangler secret put AVISO_TOKEN
+  //
+  // O comando pede o valor e não grava nada no disco.
+
+  "observability": {
+    // Liga os logs no painel da Cloudflare. Sem isso, aviso que não chegou
+    // vira mistério: não dá para saber se o Worker nem foi chamado ou se o
+    // envio falhou.
+    "enabled": true
+  }
+}

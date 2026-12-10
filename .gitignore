@@ -1,0 +1,38 @@
+# ============================================================
+# ESTE PROJETO MEXE COM DADO PESSOAL DE CLIENTE (nome, CPF, e-mail,
+# telefone, IP). Tudo que os scripts geram cai em saida/ e nunca
+# deve ir para o git. Na duvida, nao suba.
+# ============================================================
+
+# credenciais
+.env
+.env.*
+!.env.example
+
+# tudo que os scripts geram (CSV, planilhas, logs, JSON com clientes)
+saida/
+entrada/
+*.csv
+*.xlsx
+*.xls
+*.log
+
+# listas locais com e-mail de cliente / da equipe (versionamos so os .example)
+config/*.json
+!config/*.example.json
+
+# blocklists reais do validador. ATENCAO: o hash de CPF NAO protege nada --
+# sao so 10^11 combinacoes, da para reverter em minutos. Trate como CPF puro.
+workers/validador/bloqueios*.json
+workers/validador/blocklist-*.json
+
+# checkout gerado (contem a URL do seu Worker)
+checkout/publico/
+
+# ferramentas
+node_modules/
+.wrangler/
+__pycache__/
+*.bak
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+# Os scripts em python/ usam so a biblioteca padrao (Python 3.9+).
+# Nenhum pacote externo e necessario hoje; este arquivo existe para quem
+# quiser instalar com "pip install -r requirements.txt" sem surpresa.

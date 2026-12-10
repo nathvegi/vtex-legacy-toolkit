@@ -1,0 +1,7 @@
+{
+  "_leia": "Contas da propria loja usadas para testar o checkout. Pedidos delas saem dos relatorios. Copie para conta-da-casa.json e preencha. dominios: qualquer e-mail @dominio (pega aliases +teste). emails: endereco exato. prefixos: comeco do e-mail. nomes: nome do cliente no pedido (so pre-filtro, o e-mail e conferido depois).",
+  "dominios": ["sualoja.com.br"],
+  "emails": ["voce.pessoal@gmail.com"],
+  "prefixos": ["teste@"],
+  "nomes": ["Seu Nome Completo"]
+}

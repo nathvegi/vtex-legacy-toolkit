@@ -1,0 +1,6 @@
+{
+  "_leia": "E-mails que voltaram como hard bounce (caixa nao existe). Com telefone: so recebem texto de WhatsApp. Sem telefone: vao para sem-como-contatar.csv. Reenviar para caixa morta derruba a reputacao do seu dominio de envio. Copie para email-nao-existe.json.",
+  "emails": [
+    { "email": "cliente@exemplo.com", "nota": "hard bounce na campanha X", "em": "2026-01-01" }
+  ]
+}

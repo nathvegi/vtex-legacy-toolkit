@@ -1,0 +1,6 @@
+{
+  "_leia": "Clientes que voce ja conferiu e concluiu serem reais. Saem da fila 'para-olhar' do clientes-travados para nao reaparecerem toda semana. Nao e salvo-conduto: com 3+ cartoes distintos a pessoa cai em fraude do mesmo jeito. Copie para liberados.json.",
+  "emails": [
+    { "email": "cliente@exemplo.com", "nota": "Nome da pessoa -- por que foi liberada", "em": "2026-01-01" }
+  ]
+}

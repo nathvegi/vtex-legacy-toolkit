@@ -1,0 +1,51 @@
+{
+  // Nome do Worker. Vira parte da URL: https://<name>.<seu-subdominio>.workers.dev
+  "name": "vtex-validador",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+
+  // KV: cache de DNS por domínio (7 dias), blocklists (blocklist-emails,
+  // blocklist-cpfs, blocklist) e contadores do /stats.
+  // Crie com:  npx wrangler kv namespace create CACHE
+  // e cole o id que ele imprimir abaixo.
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "COLE_AQUI_O_ID_DO_NAMESPACE"
+    }
+  ],
+
+  "vars": {
+    // Domínios autorizados a chamar o Worker pelo navegador (CORS), separados
+    // por vírgula. Inclua o domínio público E o <conta>.myvtex.com, senão o
+    // navegador bloqueia a chamada feita pelo checkout.
+    "ORIGENS_PERMITIDAS": "https://www.sualoja.com.br,https://sualoja.com.br,https://sualoja.myvtex.com",
+
+    //   "observar" = conta, anota o motivo no /stats e DEIXA PASSAR.
+    //   "bloquear" = recusa a tentativa.
+    //
+    // Comece SEMPRE em "observar". Deixe rodar alguns dias, veja no /stats
+    // (npm run painel) quantos cairiam na regra e se aparece cliente legítimo.
+    // Só então mude para "bloquear" e rode "npx wrangler deploy" — editar este
+    // arquivo sozinho não muda nada no ar.
+
+    // Teto de tentativas de pagamento por IP por hora (IP_LIMITE em worker.js,
+    // padrão 10) e, quando o checkout consegue ler o cartão, 3º cartão
+    // distinto no mesmo e-mail em 2h.
+    "CARTAO_MODO": "observar",
+
+    // Rede de origem (ASN): recusa chamada vinda de datacenter / hospedagem.
+    "ASN_MODO": "observar"
+  },
+
+  // STATS_TOKEN (opcional) é um SECRET, não fica aqui:
+  //   npx wrangler secret put STATS_TOKEN
+  // Com ele, o /stats só responde a quem manda "Authorization: Bearer <token>"
+  // (no toolkit: VALIDADOR_STATS_TOKEN no .env).
+
+  "observability": {
+    // Logs no painel da Cloudflare. Sem isso, quando alguém for bloqueado
+    // indevidamente não há como descobrir por quê.
+    "enabled": true
+  }
+}
